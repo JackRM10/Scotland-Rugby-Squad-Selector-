@@ -1,46 +1,47 @@
 # Scotland Rugby Squad Selector
 
-React + TypeScript + Vite depth-chart workspace, styled with Tailwind CSS.
+Scotland Rugby Squad Selector is an independent fan project for building a Scotland men's rugby union depth chart. Use it to compare options across all 15 positions, grade players using your own assessments, and rank players within each position and grade.
+
+## Development status
+
+The project is a frontend preview. Each chart starts empty and lives in memory until the page is refreshed. The bundled catalogue contains fictional player and club records for trying the interface. A curated catalogue of Scottish-qualified players is planned for the initial beta.
+
+## What works today
+
+- Browse all 15 positions and compare up to three at once using individual selections or position-group presets.
+- Search the player pool by name, club, or primary position name or number. Show all players or only unassigned players.
+- Assign a player to any position and one of five grades. Move or remove placements and use arrow buttons to reorder players within a grade.
+- See assignment totals and grade counts update as the chart changes.
+- Use a responsive layout with a skip link, labelled controls, and screen-reader status updates.
+
+## Technology stack
+
+The frontend uses React, TypeScript, Vite, and Tailwind CSS. Vitest runs unit tests and ESLint checks the code. Player data is bundled as JSON and validated when loaded.
 
 ## Run locally
 
-Use Node.js 22.13+ or 24+. The existing ESLint 10 toolchain requires at least Node 22.13 on the Node 22 release line.
+Use Node.js 24 and npm. From the repository root, install the locked dependencies and start Vite.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-On Windows PowerShell, use `npm.cmd` if execution policy blocks `npm.ps1`.
+Open the local URL printed by Vite. In Windows PowerShell, use `npm.cmd` in place of `npm` if the execution policy blocks `npm.ps1`.
 
-## Checks
+## Testing and build
 
 ```sh
-npm run lint
 npm test
+npm run lint
 npm run build
-npm run preview
 ```
 
-## Using the chart
+The unit tests cover position definitions, sample catalogue integrity, and depth-chart behaviour such as placement, ordering, removal, and grade counts. Use `npm run test:watch` during development. After a successful build, run `npm run preview` to inspect the production output locally.
 
-- Select one to three positions in the overview, or select a position-group preset.
-- Search the player pool by name, club, position name or number.
-- Choose Assign, select any position and grade, then confirm.
-- Use Move to change a placement, arrow buttons to change order within a lane, or Remove to return a player to the unassigned pool.
-- Counts and classification summaries update from actual placements.
+## Planned features
 
-All catalogue records are fictional, unverified sample data, not assertions about real players or Scottish eligibility. Edit `src/data/players.json` to maintain the local catalogue. IDs must be stable and unique. Every record is explicitly marked `sample: true`.
+The initial beta will add drag-and-drop ranking, browser-local saving, expanded filters, and a curated player catalogue. The membership stage will add accounts, an administrator-managed catalogue, new-player notifications, and community ranking statistics. Later work includes 2027 Rugby World Cup and matchday squad selection, alternative positional ratings, and community participation.
 
-## Structure
-
-- `src/domain/rugby.ts`: position, grade and player definitions.
-- `src/data/`: local sample JSON and catalogue validation.
-- `src/features/depth-chart/`: page, position columns, placement controls, pure reducer and selectors, unit tests.
-- `src/features/player-pool/`: searchable pool and shared initials identity.
-
-The chart stores one primary placement per player ID. Player position metadata is advisory; users may assign any position. Independent chart objects can place the same player differently. Optional additional-position ratings are not part of this model.
-
-## Current scope
-
-Phases 1 and 2 only. Charts start empty and live in React state; refreshing clears placements. No browser persistence, drag-and-drop, authentication, Supabase, community statistics, photos, sharing, or World Cup squad selection. The local JSON catalogue is maintained by the project administrator; there is no administrator UI.
+- [Roadmap](docs/ROADMAP.md)
+- [Architecture](docs/ARCHITECTURE.md)
