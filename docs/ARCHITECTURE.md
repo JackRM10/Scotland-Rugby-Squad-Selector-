@@ -16,6 +16,14 @@ The application is a single-page React and TypeScript frontend built by Vite. Ta
 
 Chart state lives in memory and resets on refresh. For the initial beta, the frontend is expected to add browser-local storage and retain the chart reducer as the source of ranking rules. Cloudflare deployment is planned for that stage.
 
+### Phase 3 drag-and-drop
+
+`src/features/depth-chart/drag-drop/` provides a dnd-kit core 6.3.1 workspace, draggable player wrappers, droppable lanes and a pool-return target. The package declares React/React DOM peer support from 16.8 onward, covering React 19. No sortable package is needed: `dropAction` translates destinations into the reducer's existing indexed `place` or `remove` actions. The reducer remains the only owner of placement and ordering rules.
+
+Pool and ranked copies of a player use distinct draggable and droppable IDs. Ranked cards are insertion-before targets; lanes accept append drops, including empty lanes. The adapter calculates destination indices with the dragged player excluded. It rejects unknown players, invalid positions or grades, stale insertion targets, and self-targets. Pointer collision detection requires containment, prioritising card insertion over its enclosing lane; keyboard dragging uses rectangle intersection. No chart changes occur on start, hover or cancellation. Successful drops dispatch once, and existing selectors immediately derive counts and lane order.
+
+Mouse, delayed touch and keyboard sensors activate only from dedicated handles. A presentational overlay remains outside scrollable player lists. Target outlines and insertion indicators provide visual feedback; dnd-kit announcements and a final status message accompany preserved manual controls. Unit tests exercise the drop adapter together with the real reducer, including cancellation, invalid targets, moves, ordering, counts and pool removal. Browser-level pointer/touch and screen-reader verification remains a manual check.
+
 ## Proposed backend
 
 The membership stage proposes Supabase for authentication and API access, with PostgreSQL for persistent data. The frontend would read the published player catalogue through the API and load or save each member's chart under their authenticated session.

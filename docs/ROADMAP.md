@@ -1,10 +1,10 @@
 # Roadmap
 
-The current preview supports manual depth-chart placement, grade assignment, button-based ordering, and an unassigned-only filter. The stages below describe planned work and build on the existing responsive layout and accessibility features.
+The current preview supports manual placement, grade assignment, button-based ordering, an unassigned-only filter, and Phase 3 drag-and-drop. Players can be assigned, moved across positions and grades, reordered, and returned to the pool. Cancelled or invalid drops preserve the chart. Placements remain in memory only.
 
 ## Initial beta
 
-- Add drag-and-drop player ranking while retaining keyboard-operable placement and ordering controls.
+- Completed: drag-and-drop player ranking while retaining keyboard-operable placement and ordering controls.
 - Save depth charts in the browser so placements survive a refresh.
 - Replace the fictional sample records with a curated catalogue of Scottish-qualified players.
 - Add dedicated ranked and unranked filters alongside the full player list.

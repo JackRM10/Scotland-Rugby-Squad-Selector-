@@ -4,6 +4,7 @@ import type { PositionId } from '../../domain/rugby'
 import { PlayerPool } from '../player-pool/PlayerPool'
 import { PositionColumn } from './PositionColumn'
 import { chartReducer, emptyChart, selectCounts } from './state'
+import { DragWorkspace } from './drag-drop/DragWorkspace'
 
 export function DepthChartPage() {
   const [chart, dispatch] = useReducer(chartReducer, emptyChart)
@@ -21,7 +22,7 @@ export function DepthChartPage() {
     }
     setNotice('')
   }
-  return <>
+  return <DragWorkspace chart={chart} dispatch={dispatch}>
     <a href="#main" className="sr-only focus:not-sr-only focus:block focus:bg-white focus:p-4">Skip to depth chart</a>
     <header className="bg-navy text-white"><div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-between gap-4 px-5 py-5 lg:px-8"><div className="flex items-center gap-3"><span aria-hidden="true" className="flex size-11 items-center justify-center rounded-xl border border-white/30 text-2xl">✚</span><div><p className="text-xs font-semibold uppercase tracking-[0.25em] text-blue-200">Scotland Rugby</p><p className="text-lg font-bold">Squad Selector</p></div></div><span className="rounded-full border border-white/20 px-3 py-1.5 text-xs text-blue-100">Depth chart workspace · Preview</span></div></header>
     <main id="main" className="mx-auto max-w-[1680px] px-4 py-7 sm:px-6 lg:px-8">
@@ -46,5 +47,5 @@ export function DepthChartPage() {
       </div></div>
       <footer className="mt-8 border-t border-slate-200 pt-5 text-xs text-slate-500">Independent Scotland rugby depth chart · Sample data · Your placements remain in this tab until refresh.</footer>
     </main>
-  </>
+  </DragWorkspace>
 }
