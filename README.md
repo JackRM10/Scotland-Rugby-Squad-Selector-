@@ -11,7 +11,7 @@ The project is a frontend preview. Each chart starts empty and lives in memory u
 - Browse all 15 positions and compare up to three at once using individual selections or position-group presets.
 - Search the player pool by name, club, or primary position name or number. Show all players or only unassigned players.
 - Assign a player to any position and one of five grades. Move or remove placements and use arrow buttons to reorder players within a grade.
-- Drag players by their Drag handle into any focused grade lane, between positions or grades, or before a ranked card. Drop into a lane footer to rank last. Empty lanes accept drops.
+- Drag players from anywhere on the non-interactive card surface into any focused grade lane, between positions or grades, or before a ranked card. Drop into a lane footer to rank last. Empty lanes accept drops.
 - Drop a ranked player on the dedicated pool return target to remove their assignment. Escape or dropping outside a target leaves the chart unchanged. Existing assignment and movement controls remain available.
 - See assignment totals and grade counts update as the chart changes.
 - Use a responsive layout with a skip link, labelled controls, and screen-reader status updates.
@@ -48,7 +48,7 @@ Phase 3 drag-and-drop is implemented. The initial beta will add browser-local sa
 
 ### Drag-and-drop checks
 
-Use the Drag handle, not the whole card. Mouse dragging starts after a short movement; touch dragging starts after a 200 ms hold. Only handles disable native touch scrolling. An overlay follows the player, valid lanes gain dashed outlines, and the hovered lane or insertion target is highlighted. Space lifts a focused handle, arrows move it, Space drops, and Escape cancels. For precise keyboard placement, use the preserved Assign/Move menus and rank arrows.
+Drag from the card surface or its Drag handle. Buttons, form fields and other interactive controls remain independently usable. Mouse dragging starts after 6 px of movement; touch dragging starts after a 200 ms hold, with movement beyond 8 px before activation cancelling the drag so the page can scroll. Native touch scrolling is not disabled on cards or handles. An overlay follows the player, valid lanes gain dashed outlines, and the hovered lane or insertion target is highlighted. Space lifts a focused handle, arrows move it, Space drops, and Escape cancels. For precise keyboard placement, use the preserved Assign/Move menus and rank arrows.
 
 Manually check assignment to empty lanes, insertion before first/middle cards, appending after the last card, moves across grades and positions, and returning to the pool. Check counts, duplicate prevention, Escape cancellation, outside-target drops, search and unassigned filters, and touch scrolling. Drops are committed only at drag end; cards do not reshuffle during hover. Automated tests cover drop-to-reducer translation and ranking invariants; physical mouse/touch and screen-reader behaviour still requires browser testing.
 

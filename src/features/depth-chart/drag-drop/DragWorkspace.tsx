@@ -39,6 +39,7 @@ export function DragWorkspace({ chart, dispatch, children }: { chart: DepthChart
     }}
     accessibility={{ screenReaderInstructions: { draggable: 'To drag a player, press Space on the drag handle. Use arrow keys to move, Space to drop, or Escape to cancel. You can also use the Assign, Move and rank arrow controls.' } }}>
     {children}
+    {activeId && <style>{'body, body * { cursor: grabbing !important; }'}</style>}
     <p role="status" className="sr-only">{message}</p>
     <DragOverlay dropAnimation={null}>{player && <div className="w-64 rounded-xl border-2 border-blue-500 bg-white p-4 shadow-xl"><PlayerIdentity player={player} /><p className="mt-2 text-xs text-blue-800">Drop into a grade, before a card, or return to pool</p></div>}</DragOverlay>
   </DndContext>
